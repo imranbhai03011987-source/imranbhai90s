@@ -1,5 +1,33 @@
 [
     {
+        "id": "post_art8",
+        "title": "15 Forgotten 90s TV Shows You Forgot About: Hidden Gems of 90s Television",
+        "slug": "15-forgotten-90s-tv-shows",
+        "url": "https://www.90stvmemories.com/posts/15-forgotten-90s-tv-shows",
+        "image": "/images/articles/forgotten-90s-shows-collage.jpg",
+        "excerpt": "Remember Hang Time, Sliders, and Step by Step? Discover 15 forgotten 90s TV shows you completely forgot about. Relive these hidden gems of retro television.",
+        "posted_blogger": false,
+        "posted_pinterest": false,
+        "posted_quora": false,
+        "last_posted_date": "2026-12-01T08:58:17.388770+00:00",
+        "imageUrl": "/images/articles/forgotten-90s-shows-collage.jpg",
+        "coverImage": "/images/articles/forgotten-90s-shows-collage.jpg"
+    },
+    {
+        "id": "post_art7",
+        "title": "Top 20 90s Sitcoms Everyone Loved: The Best of 90s Television",
+        "slug": "top-20-90s-sitcoms",
+        "url": "https://www.90stvmemories.com/posts/top-20-90s-sitcoms",
+        "image": "/images/articles/90s-sitcoms-collage.jpg",
+        "excerpt": "Explore the top 20 90s sitcoms everyone loved, from Seinfeld and Friends to Full House and Fresh Prince. Relive the golden age of Friday night television.",
+        "posted_blogger": false,
+        "posted_pinterest": false,
+        "posted_quora": false,
+        "last_posted_date": "2026-12-01T08:58:13.885809+00:00",
+        "imageUrl": "/images/articles/90s-sitcoms-collage.jpg",
+        "coverImage": "/images/articles/90s-sitcoms-collage.jpg"
+    },
+    {
         "id": "post_art11",
         "title": "15 Iconic 90s Cartoons That Defined Our Childhood (And Where to Watch Them in 2026)",
         "slug": "15-iconic-90s-cartoons-childhood",

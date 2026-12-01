@@ -29,22 +29,34 @@ def publish_next():
 
     next_article = None
     now_utc = datetime.datetime.now(datetime.timezone.utc)
+    due_items = []
+    future_items = []
 
     for item in queue:
         if not item.get("published", False):
-            # Check if this article has a future scheduled timestamp
             sched_str = item.get("scheduledFor")
             if sched_str:
                 try:
                     sched_dt = datetime.datetime.fromisoformat(sched_str.replace('Z', '+00:00'))
-                    if now_utc < sched_dt:
-                        print(f"[BOT] Next pending article [{item['id']}] '{item['title']}' is scheduled for {sched_str}.")
-                        print(f"[BOT] Current time is {now_utc.isoformat()}. Skipping publication until scheduled time.")
-                        return False
+                    if now_utc >= sched_dt:
+                        due_items.append((sched_dt, item))
+                    else:
+                        future_items.append((sched_dt, item))
                 except Exception as e:
                     print(f"[BOT] Warning: Could not parse scheduledFor '{sched_str}': {e}")
-            next_article = item
-            break
+                    due_items.append((now_utc, item))
+            else:
+                due_items.append((now_utc, item))
+
+    if due_items:
+        due_items.sort(key=lambda x: x[0])
+        next_article = due_items[0][1]
+    elif future_items:
+        future_items.sort(key=lambda x: x[0])
+        next_dt, next_item = future_items[0]
+        print(f"[BOT] Next pending article [{next_item['id']}] '{next_item['title']}' is scheduled for {next_item.get('scheduledFor')}.")
+        print(f"[BOT] Current time is {now_utc.isoformat()}. Skipping publication until scheduled time.")
+        return False
 
     if not next_article:
         print("[BOT] All articles in the queue have been published!")
@@ -108,24 +120,34 @@ def publish_next():
     print(f"[BOT] Marked {next_article['id']} as published in queue.json")
     print(f"[SUCCESS] Article is now live: https://www.90stvmemories.com/posts/{post_data['slug']}")
 
-    # 5. Ping Search Engines
-    ping_search_engines()
+    # 5. Notify Search Engines via IndexNow
+    ping_search_engines(f"https://www.90stvmemories.com/posts/{post_data['slug']}")
     return True
 
-def ping_search_engines():
+def ping_search_engines(new_url=None):
     import urllib.request
-    sitemap_url = "https://www.90stvmemories.com/sitemap.xml"
-    endpoints = [
-        f"https://www.google.com/ping?sitemap={sitemap_url}",
-        f"https://www.bing.com/ping?sitemap={sitemap_url}"
-    ]
-    for ep in endpoints:
-        try:
-            req = urllib.request.Request(ep, headers={'User-Agent': 'Mozilla/5.0 (compatible; 90sTVMemoriesBot/1.0)'})
-            with urllib.request.urlopen(req, timeout=10) as resp:
-                print(f"[BOT] Pinged search engine sitemap: {ep} (Status: {resp.status})")
-        except Exception as e:
-            print(f"[BOT] Ping notice for {ep}: {e}")
+    host = "www.90stvmemories.com"
+    key = "90stvmemories2026indexnowkey8f4c1a"
+    urls = [f"https://{host}/", f"https://{host}/blog", f"https://{host}/sitemap.xml"]
+    if new_url:
+        urls.insert(0, new_url)
+    payload = json.dumps({
+        "host": host,
+        "key": key,
+        "keyLocation": f"https://{host}/{key}.txt",
+        "urlList": urls
+    }).encode("utf-8")
+    try:
+        req = urllib.request.Request(
+            "https://api.indexnow.org/indexnow",
+            data=payload,
+            headers={"Content-Type": "application/json; charset=utf-8", "User-Agent": "90sTVMemoriesBot/1.0"},
+            method="POST"
+        )
+        with urllib.request.urlopen(req, timeout=10) as resp:
+            print(f"[BOT] Submitted {len(urls)} URLs to IndexNow (Status: {resp.status})")
+    except Exception as e:
+        print(f"[BOT] IndexNow notice: {e}")
 
 if __name__ == "__main__":
     publish_next()

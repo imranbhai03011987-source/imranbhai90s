@@ -93,8 +93,15 @@ export default async function PostPage({ params }: Props) {
     for (const block of qBlocks) {
       if (block.startsWith("### ")) {
         const lines = block.split("\n").map((l) => l.trim()).filter(Boolean);
-        const q = lines[0].slice(4).trim();
-        const a = lines.slice(1).join(" ").replace(/^>\s*/, "").trim();
+        const q = lines[0].slice(4).replace(/\*\*|\*/g, "").trim();
+        const a = lines
+          .slice(1)
+          .filter((l) => l !== "---" && l !== "***")
+          .join(" ")
+          .replace(/^>\s*/, "")
+          .replace(/\*\*([^*]+)\*\*/g, "$1")
+          .replace(/\*([^*]+)\*/g, "$1")
+          .trim();
         if (q && a) {
           parsedFaqs.push({ q, a });
         }
