@@ -40,27 +40,31 @@ function inline(text: string): ReactNode[] {
  */
 export function Prose({ content }: { content: string }) {
   if (content.includes("<div") || content.includes("<p") || content.includes("<img")) {
-    return <div className="prose-90s" dangerouslySetInnerHTML={{ __html: content }} />;
+    return <div className="prose-90s w-full max-w-full min-w-0 break-words" dangerouslySetInnerHTML={{ __html: content }} />;
   }
   const blocks = content.replace(/\r\n/g, "\n").split(/\n{2,}/);
   return (
-    <div className="prose-90s">
+    <div className="prose-90s w-full max-w-full min-w-0 break-words">
       {blocks.map((b, i) => {
         const t = b.trim();
         if (!t) return null;
 
-        const media = t.match(MEDIA_RE);
-        if (media && safeUrl(media[2])) {
-          const { w, align } = parseMediaAttrs(media[3]);
+        // Handle image block even if followed by a single-newline *Caption: ...* line
+        const linesInBlock = t.split("\n").map((l) => l.trim()).filter(Boolean);
+        const firstLineMedia = linesInBlock[0]?.match(MEDIA_RE);
+        if (firstLineMedia && safeUrl(firstLineMedia[2])) {
+          const { w, align } = parseMediaAttrs(firstLineMedia[3]);
+          const captionLine = linesInBlock.slice(1).join(" ").replace(/^\*?(?:Caption:\s*)?|\*$/gi, "").trim();
+          const captionText = captionLine || firstLineMedia[1];
           return (
-            <figure key={i} className={`media media-${align}`} style={{ width: `${w}%` }}>
-              {VIDEO_RE.test(media[2]) ? (
-                <video src={media[2]} controls playsInline preload="metadata" aria-label={media[1] || undefined} />
+            <figure key={i} className={`media media-${align}`} style={{ width: `${w}%`, maxWidth: "100%" }}>
+              {VIDEO_RE.test(firstLineMedia[2]) ? (
+                <video src={firstLineMedia[2]} controls playsInline preload="metadata" aria-label={captionText || undefined} />
               ) : (
                 // eslint-disable-next-line @next/next/no-img-element
-                <img src={media[2]} alt={media[1]} loading="lazy" />
+                <img src={firstLineMedia[2]} alt={firstLineMedia[1] || captionText} loading="lazy" />
               )}
-              {media[1] && <figcaption>{media[1]}</figcaption>}
+              {captionText && <figcaption>{captionText}</figcaption>}
             </figure>
           );
         }
@@ -74,7 +78,7 @@ export function Prose({ content }: { content: string }) {
             // line 1 is separator | --- | --- |
             const rowLines = lines.slice(2);
             return (
-              <div key={i} className="my-8 overflow-x-auto rounded-xl border-2 border-black/30 bg-white shadow-[4px_4px_0px_#000]">
+              <div key={i} className="my-8 w-full max-w-full overflow-x-auto rounded-xl border-2 border-black/30 bg-white shadow-[4px_4px_0px_#000]">
                 <table className="min-w-full divide-y-2 divide-black/20 text-left font-sans text-xs sm:text-sm">
                   <thead className="bg-[#10082b] text-[#FFD24A] font-bold">
                     <tr>

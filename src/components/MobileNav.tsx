@@ -38,7 +38,7 @@ export function MobileNav({ items }: { items: readonly (readonly [string, string
         <nav
           id="mobile-menu"
           aria-label="Main"
-          className="absolute inset-x-0 top-full z-50 max-h-[calc(100dvh-4.5rem)] overflow-y-auto border-b-2 border-[#FF1493] bg-[#0c0824]/98 backdrop-blur-xl shadow-[0_15px_30px_rgba(0,0,0,0.9)]"
+          className="absolute inset-x-0 top-full z-50 max-h-[calc(100dvh-4.5rem)] overflow-y-auto border-b-2 border-[#FF1493] bg-[#0a0a23] shadow-[0_15px_30px_rgba(0,0,0,0.95)]"
         >
           <div className="border-b border-white/10 px-6 py-2.5 bg-black/40 flex items-center justify-between text-xs font-mono text-[#FFD24A]">
             <span>📼 90s RETRO NAVIGATION</span>

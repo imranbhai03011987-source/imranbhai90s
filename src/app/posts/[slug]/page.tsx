@@ -136,7 +136,7 @@ export default async function PostPage({ params }: Props) {
       <Header />
       <ViewBeacon slug={post.slug} />
 
-      <main className="relative z-10 bg-gradient-to-b from-[#1a0a3a] via-[#10082b] to-[#0a0a23] pb-24">
+      <main className="relative z-10 w-full max-w-full overflow-x-hidden bg-gradient-to-b from-[#1a0a3a] via-[#10082b] to-[#0a0a23] pb-24">
         {/* Comprehensive JSON-LD: Article, BreadcrumbList, FAQPage, TVSeries */}
         <JsonLd
           data={[
@@ -201,19 +201,19 @@ export default async function PostPage({ params }: Props) {
         </section>
 
         <section className="bg-transparent py-8 sm:py-14">
-          <div className="mx-auto grid max-w-[1200px] gap-8 px-3.5 sm:px-6 lg:grid-cols-[1fr_340px]">
+          <div className="mx-auto grid max-w-[1200px] min-w-0 gap-8 px-3.5 sm:px-6 lg:grid-cols-[minmax(0,1fr)_340px]">
             {/* Main Article: Beige VHS Cassette Slipcover */}
-            <article className="overflow-hidden rounded-2xl border-2 border-black bg-[#F2E8C9] text-[#1a0a3a] p-4 sm:p-8 md:p-12 shadow-[4px_4px_0px_#000] sm:shadow-[8px_8px_0px_#000]">
+            <article className="min-w-0 w-full max-w-full overflow-hidden rounded-2xl border-2 border-black bg-[#F2E8C9] text-[#1a0a3a] p-4 sm:p-8 md:p-12 shadow-[4px_4px_0px_#000] sm:shadow-[8px_8px_0px_#000]">
               {/* VHS Black Top Header Strip */}
-              <div className="-mx-4 -mt-4 sm:-mx-8 sm:-mt-8 md:-mx-12 md:-mt-12 mb-6 sm:mb-8 flex items-center justify-between border-b-2 border-black bg-black px-4 sm:px-6 py-2.5 font-mono text-xs font-bold tracking-widest text-[#FFD24A]">
-                <span className="flex items-center gap-2">
+              <div className="-mx-4 -mt-4 sm:-mx-8 sm:-mt-8 md:-mx-12 md:-mt-12 mb-6 sm:mb-8 flex items-center justify-between gap-2 border-b-2 border-black bg-black px-4 sm:px-6 py-2.5 font-mono text-[11px] sm:text-xs font-bold tracking-widest text-[#FFD24A]">
+                <span className="flex items-center gap-2 shrink-0">
                   <span>📼</span>
                   <span>VHS • SP • 120</span>
                 </span>
-                <span className="text-[#00D9FF]">[PLAY] 0:19:90</span>
+                <span className="text-[#00D9FF] shrink-0">[PLAY] 0:19:90</span>
               </div>
 
-              <div className="flex items-center justify-between text-xs font-mono font-bold text-[#6a2cff]">
+              <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-mono font-bold text-[#6a2cff]">
                 <Link href="/blog" className="hover:underline flex items-center gap-1">← Back to All Tapes</Link>
                 <Link href={`/posts/${post.slug}/classic`} className="hover:underline">Wide Cinema View →</Link>
               </div>
@@ -406,7 +406,7 @@ export default async function PostPage({ params }: Props) {
             </article>
 
             {/* Sidebar */}
-            <aside className="space-y-8 px-4 sm:px-0">
+            <aside className="min-w-0 w-full space-y-8 px-0">
               {/* Facebook Fan Pages Sidebar Box */}
               <div className="rounded-2xl border-2 border-[#1877F2]/50 bg-[#12082b] p-5 shadow-[6px_6px_0px_#1877F2] text-white">
                 <div className="flex items-center gap-2 border-b border-white/10 pb-3">

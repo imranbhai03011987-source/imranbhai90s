@@ -77,10 +77,20 @@ body {
 
 /* Article typography: calm and easy to read */
 .prose-90s {
-  font-size: 1.125rem;
-  line-height: 1.85;
-  max-width: 68ch;
+  font-size: 1.0625rem;
+  line-height: 1.8;
+  max-width: 100%;
+  width: 100%;
+  overflow-wrap: break-word;
+  word-wrap: break-word;
   color: #2b3047;
+}
+@media (min-width: 640px) {
+  .prose-90s {
+    font-size: 1.125rem;
+    line-height: 1.85;
+    max-width: 68ch;
+  }
 }
 .prose-90s > * + * {
   margin-top: 1.35em;

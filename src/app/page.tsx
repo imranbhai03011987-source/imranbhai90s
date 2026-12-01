@@ -109,9 +109,9 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ c
       <header className="relative z-30 border-b border-[#FF1493]/25 bg-[#0a0a23]/90 backdrop-blur-md">
         <div className="mx-auto flex max-w-[1366px] items-center justify-between px-4 py-3 sm:px-6 lg:px-12">
           {/* Logo with Green Slime Splash */}
-          <div className="relative flex items-center">
+          <div className="relative flex items-center shrink-0">
             {/* Organic Slime Splash SVG behind logo */}
-            <div className="pointer-events-none absolute -inset-2 -left-3 scale-110 select-none">
+            <div className="pointer-events-none absolute inset-0 sm:-inset-2 sm:-left-3 sm:scale-110 select-none">
               <svg viewBox="0 0 200 65" fill="#39FF14" className="h-full w-full slime-drop-shadow">
                 <path d="M12,28 C6,12 28,6 50,14 C72,2 100,9 122,6 C150,2 182,12 188,28 C194,45 172,55 150,50 C128,60 100,53 78,60 C50,66 22,58 12,44 C4,35 6,31 12,28 Z" />
                 <circle cx="192" cy="38" r="4" fill="#39FF14" />
@@ -119,16 +119,16 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ c
               </svg>
             </div>
 
-            <Link href="/" className="relative z-10 flex items-center gap-2.5 py-1 px-1">
+            <Link href="/" className="relative z-10 flex items-center gap-2 py-1 px-1.5">
               {/* Retro CRT SVG Icon */}
-              <svg width="40" height="34" viewBox="0 0 46 42" fill="none" className="h-8 w-auto shrink-0 drop-shadow-[0_2px_4px_rgba(0,0,0,0.5)]">
+              <svg width="40" height="34" viewBox="0 0 46 42" fill="none" className="h-6 sm:h-8 w-auto shrink-0 drop-shadow-[0_2px_4px_rgba(0,0,0,0.5)]">
                 <path d="M14 11 8 2M25 11l8-9" stroke="#000" strokeWidth="3" strokeLinecap="round" />
                 <rect x="2" y="10" width="42" height="28" rx="7" fill="#0a0a23" stroke="#000" strokeWidth="2.5" />
                 <rect x="7" y="15" width="25" height="18" rx="4" fill="#00D9FF" />
                 <circle cx="38" cy="19" r="2.5" fill="#FF1493" />
                 <circle cx="38" cy="28" r="2.5" fill="#FFD24A" />
               </svg>
-              <span className="font-[family-name:var(--font-bebas)] text-2xl sm:text-3xl tracking-tight text-black drop-shadow-[0_1px_0_rgba(255,255,255,0.8)]">
+              <span className="whitespace-nowrap font-[family-name:var(--font-bebas)] text-xl sm:text-3xl tracking-tight text-black drop-shadow-[0_1px_0_rgba(255,255,255,0.8)]">
                 90s TV <span className="text-[#10082b]">MEMORIES</span>
               </span>
             </Link>
@@ -181,7 +181,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ c
 
             <Link
               href="/admin/login"
-              className="rounded-full border-2 border-[#FF1493] bg-[#0a0a23] px-3.5 py-1.5 font-bold uppercase text-xs tracking-widest text-[#FF1493] shadow-[0_0_15px_rgba(255,20,147,0.5)] hover:bg-[#FF1493] hover:text-white transition duration-200 hover:shadow-[0_0_25px_rgba(255,20,147,0.85)]"
+              className="hidden sm:inline-flex rounded-full border-2 border-[#FF1493] bg-[#0a0a23] px-3.5 py-1.5 font-bold uppercase text-xs tracking-widest text-[#FF1493] shadow-[0_0_15px_rgba(255,20,147,0.5)] hover:bg-[#FF1493] hover:text-white transition duration-200 hover:shadow-[0_0_25px_rgba(255,20,147,0.85)]"
             >
               LOGIN
             </Link>
@@ -194,16 +194,16 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ c
           </div>
         </div>
 
-        {/* Mobile quick-nav row with smooth horizontal touch scrolling */}
-        <div className="flex items-center justify-start sm:justify-center gap-3 overflow-x-auto scrollbar-none border-t border-white/10 px-4 py-2 font-bold uppercase text-xs tracking-wider md:hidden">
+        {/* Mobile quick-nav row wrapped cleanly so all links are visible */}
+        <div className="flex flex-wrap items-center justify-center gap-x-3.5 gap-y-1.5 border-t border-white/10 px-3 py-2 font-bold uppercase text-[11px] sm:text-xs tracking-wider md:hidden">
           <Link href="/" className="shrink-0 text-[#00D9FF]">Home</Link>
           <Link href="/blog?cat=90s+TV+Sitcoms" className="shrink-0 text-[#F5E6C8]">Shows</Link>
           <Link href="/about" className="shrink-0 text-[#F5E6C8]">About</Link>
           <a href="https://www.facebook.com/share/19P1xEugxs/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" className="shrink-0 text-[#00D9FF] flex items-center gap-1">
-            <Facebook className="h-3 w-3" /> 90210 (8.2K)
+            <Facebook className="h-3 w-3" /> 90210
           </a>
           <a href="https://www.facebook.com/share/18sdgkeXCu/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" className="shrink-0 text-[#FFD24A] flex items-center gap-1">
-            <Facebook className="h-3 w-3" /> Full House (2.5K)
+            <Facebook className="h-3 w-3" /> Full House
           </a>
         </div>
       </header>
