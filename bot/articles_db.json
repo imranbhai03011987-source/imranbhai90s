@@ -1,5 +1,19 @@
 [
     {
+        "id": "post_art10",
+        "title": "Why 90s TV Was Better Than Today's Shows: The Golden Age of Television",
+        "slug": "why-90s-tv-was-better",
+        "url": "https://www.90stvmemories.com/posts/why-90s-tv-was-better",
+        "image": "/images/articles/90s-tv-vs-modern-tv.jpg",
+        "excerpt": "Why was 90s TV better than today? From live studio audiences and TGIF appointment viewing to authentic cast chemistry — discover why 90s television remains supreme.",
+        "posted_blogger": false,
+        "posted_pinterest": false,
+        "posted_quora": false,
+        "last_posted_date": "2026-12-02T16:01:15.283138+00:00",
+        "imageUrl": "/images/articles/90s-tv-vs-modern-tv.jpg",
+        "coverImage": "/images/articles/90s-tv-vs-modern-tv.jpg"
+    },
+    {
         "id": "post_art9",
         "title": "Best 90s Cartoon Themes Nostalgia: The Most Iconic Animation Openings",
         "slug": "best-90s-cartoon-themes",
