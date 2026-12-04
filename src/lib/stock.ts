@@ -53,12 +53,12 @@ export const NIGHT_IMAGE = "/images/stock/night.jpg";
 export const coverUrl = (post: Pick<Post, "imageUrl" | "slug">) => {
   const url = post.imageUrl;
 
-  // 1. If admin user uploaded a custom cover via Cloudinary, data URL, or specific direct link
-  if (url && (url.startsWith("data:") || url.includes("cloudinary.com"))) {
+  // 1. Always respect an article's own unique cover image first
+  if (url && (url.startsWith("/images/articles/") || url.startsWith("data:") || url.includes("cloudinary.com"))) {
     return url;
   }
 
-  // 2. High-precision authentic show detection by slug
+  // 2. Fallback: High-precision authentic show detection by slug if imageUrl is missing
   const slugLower = (post.slug || "").toLowerCase();
   for (const [key, thematicImg] of Object.entries(SHOW_IMAGES)) {
     if (slugLower.includes(key)) {
@@ -66,11 +66,6 @@ export const coverUrl = (post: Pick<Post, "imageUrl" | "slug">) => {
     }
   }
 
-  // 3. If url points to an article-specific image
-  if (url && url.startsWith("/images/articles/")) {
-    return url;
-  }
-
-  // 4. Default authentic 90s retro TV graphic
+  // 3. Default authentic 90s retro TV graphic
   return "/images/articles/forgotten-90s-shows.jpg";
 };
