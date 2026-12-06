@@ -234,8 +234,12 @@
             "90s Trivia",
             "Nostalgia"
         ],
-        "published": false,
-        "scheduledFor": "2026-12-06T16:00:00Z"
+        "published": true,
+        "scheduledFor": "2026-12-06T16:00:00Z",
+        "createdAt": "2026-12-06T19:08:50.393516+00:00",
+        "updatedAt": "2026-12-06T19:08:50.393516+00:00",
+        "status": "published",
+        "publishedAt": "2026-12-06T19:08:50.393516+00:00"
     },
     {
         "id": "post_art7",
