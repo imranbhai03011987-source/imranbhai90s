@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { FooterColumns, Header } from "../../../components/SiteChrome";
 import { PostRow } from "../../../components/PostCard";
 import { ViewBeacon } from "../../../components/Tracked";
+import { RetroQuiz } from "../../../components/RetroQuiz";
 import { Prose } from "../../../lib/render";
 import { fmtDate } from "../../../lib/dates";
 import { getPostBySlug, getStoryPosts, readMins } from "../../../lib/posts";
@@ -284,6 +285,10 @@ export default async function PostPage({ params }: Props) {
                     </ol>
                   </nav>
                 </div>
+              )}
+
+              {post.slug === "ultimate-90s-tv-trivia-quiz-only-true-90s-kids-can-pass" && (
+                <RetroQuiz />
               )}
 
               <Prose content={articleBodyContent} />

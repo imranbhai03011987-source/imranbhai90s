@@ -142,7 +142,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ c
             <Link href="/blog?cat=90s+TV+Sitcoms" className="text-[#F5E6C8] hover:text-[#00D9FF] transition">
               Shows
             </Link>
-            <Link href="/blog" className="text-[#F5E6C8] hover:text-[#00D9FF] transition">
+            <Link href="/quizzes" className="text-[#F5E6C8] hover:text-[#00D9FF] transition">
               Quizzes
             </Link>
             <Link href="/features" className="text-[#F5E6C8] hover:text-[#00D9FF] transition">

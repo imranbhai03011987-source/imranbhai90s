@@ -67,7 +67,7 @@ export function Socials({ className = "" }: { className?: string }) {
 export const NAV = [
   ["Home", "/"],
   ["Shows", "/blog?cat=90s+TV+Sitcoms"],
-  ["Quizzes", "/blog"],
+  ["Quizzes", "/quizzes"],
   ["Shop", "/features"],
   ["About", "/about"],
   ["Contact", "/contact"],
