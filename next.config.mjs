@@ -52,6 +52,66 @@ const config = {
           permanent: true,
         },
         {
+          source: "/posts/beverly-hills-90210",
+          destination: "/posts/beverly-hills-90210-cast-then-and-now-where-are-they-today",
+          permanent: true,
+        },
+        {
+          source: "/posts/beverly-hills-90210-cast-where-are-they-now",
+          destination: "/posts/beverly-hills-90210-cast-then-and-now-where-are-they-today",
+          permanent: true,
+        },
+        {
+          source: "/posts/beverly-hills-90210-cast-where-are-they-now-in-2024",
+          destination: "/posts/beverly-hills-90210-cast-then-and-now-where-are-they-today",
+          permanent: true,
+        },
+        {
+          source: "/posts/beverly-hills-90210-untold-secrets-feuds-heartbreaks",
+          destination: "/posts/beverly-hills-90210-cast-then-and-now-where-are-they-today",
+          permanent: true,
+        },
+        {
+          source: "/posts/brenda-vs-kelly-beverly-hills-90210-love-triangle",
+          destination: "/posts/beverly-hills-90210-cast-then-and-now-where-are-they-today",
+          permanent: true,
+        },
+        {
+          source: "/posts/10-beverly-hills-90210-hidden-secrets-and-behind-the-scenes-facts-fans-never-kne",
+          destination: "/posts/beverly-hills-90210-cast-then-and-now-where-are-they-today",
+          permanent: true,
+        },
+        {
+          source: "/posts/why-beverly-hills-90210-was-truly-the-defining-teen-drama-of-the-1990s",
+          destination: "/posts/beverly-hills-90210-cast-then-and-now-where-are-they-today",
+          permanent: true,
+        },
+        {
+          source: "/posts/fresh-prince-of-bel-air-cast-then-and-now-untold-secrets",
+          destination: "/posts/fresh-prince-cast-then-and-now",
+          permanent: true,
+        },
+        {
+          source: "/posts/uncle-phil-and-aunt-viv-fresh-prince-true-story-feud-secrets",
+          destination: "/posts/fresh-prince-cast-then-and-now",
+          permanent: true,
+        },
+        {
+          source: "/posts/fresh-prince-untold-secrets-uncle-phil-feud",
+          destination: "/posts/fresh-prince-cast-then-and-now",
+          permanent: true,
+        },
+        {
+          source: "/posts/boy-meets-world-what-happened-to-mr-turner-real-reason",
+          destination: "/posts/boy-meets-world-cast-then-and-now",
+          permanent: true,
+        },
+        {
+          source: "/posts/family-matters-cast-then-and-now-where-are-they-today",
+          destination: "/posts/family-matters-cast-then-and-now",
+          permanent: true,
+        },
+        {
           source: "/:slug(full-house-cast-then-and-now|saved-by-the-bell-cast-then-and-now|family-matters-cast-then-and-now|boy-meets-world-cast-then-and-now|fresh-prince-cast-then-and-now|friends-cast-then-and-now|top-20-90s-sitcoms|15-forgotten-90s-tv-shows|best-90s-cartoon-themes|why-90s-tv-was-better|15-iconic-90s-cartoons-childhood|10-forgotten-90s-sitcoms-reboot|90s-teen-drama-love-triangles|30-mind-blowing-90s-tv-behind-the-scenes-secrets)",
           destination: "/posts/:slug",
           permanent: true,

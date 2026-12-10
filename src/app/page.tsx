@@ -11,8 +11,8 @@ import { NAV } from "../components/SiteChrome";
 export const revalidate = 60;
 
 export const metadata = {
-  title: { absolute: "90s TV Memories — Your Nostalgia Hub for Classic Shows, Cast Updates & Behind-the-Scenes Stories" },
-  description: "Relive the golden era of 90s television: TGIF sitcoms, Saturday morning cartoons, cast then and now updates, and untold behind-the-scenes stories. Explore now!",
+  title: { absolute: "90s TV Memories — Cast Updates, BTS Secrets & Nostalgia" },
+  description: "Discover where your favorite 90s TV stars are today. Cast then & now updates, behind-the-scenes secrets, and nostalgic stories from Friends, Fresh Prince, Full House & more. Updated 2026.",
   alternates: { canonical: "/" },
 };
 
@@ -229,7 +229,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ c
 
             {/* Keyword-Rich H1 for Google SEO */}
             <h1 className="mt-3 font-head text-xl sm:text-3xl lg:text-4xl uppercase tracking-wide text-[#00D9FF] font-bold drop-shadow-[0_0_15px_rgba(0,217,255,0.4)]">
-              90s TV Memories — Your Nostalgia Hub for Classic Shows, Cast Updates &amp; Behind-the-Scenes Stories
+              90s TV Memories — Cast Updates, BTS Secrets &amp; Nostalgia
             </h1>
 
             {/* Subtext in beige #F5E6C8 */}

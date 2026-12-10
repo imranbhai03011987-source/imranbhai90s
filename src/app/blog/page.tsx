@@ -5,8 +5,8 @@ import { Search } from "../../components/icons";
 import { getStoryPosts } from "../../lib/posts";
 
 export const metadata: Metadata = {
-  title: { absolute: "90s TV Stories: Cartoons, Sitcoms & VHS Memories | 90s TV Memories" },
-  description: "Browse every 90s TV Memories story: Saturday morning cartoons, TGIF sitcoms, VHS rentals and retro tech. Search by show or topic.",
+  title: { absolute: "90s TV Stories: Sitcoms, Cartoons & Nostalgia | 90s TV Memories" },
+  description: "Dive into 90s TV nostalgia: cast then & now updates, behind-the-scenes secrets, and iconic moments from Friends, Fresh Prince, Full House, Saved by the Bell & more.",
   alternates: { canonical: "/blog" },
 };
 export const revalidate = 60;

@@ -20,7 +20,7 @@ const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "90s TV Memories — Your Nostalgia Hub for Classic Shows, Cast Updates & Behind-the-Scenes Stories",
+    default: "90s TV Memories — Cast Updates, BTS Secrets & Nostalgia",
     template: "%s | 90s TV Memories",
   },
   description: DEFAULT_DESC,
