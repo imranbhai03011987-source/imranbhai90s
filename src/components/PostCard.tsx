@@ -9,10 +9,12 @@ export function Cover({ post, big = false }: { post: Post; big?: boolean }) {
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         src={coverUrl(post)}
-        alt={post.title}
+        alt={post.imageAlt || `${post.title} – 90s TV Memories article cover`}
         width={800}
         height={500}
         loading="lazy"
+        decoding="async"
+        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
         className="absolute inset-0 h-full w-full object-cover transition duration-300 group-hover:scale-105"
       />
       {/* VHS scanlines / noise texture */}
