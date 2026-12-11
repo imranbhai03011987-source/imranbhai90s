@@ -85,13 +85,25 @@ export default async function PostPage({ params }: Props) {
     .slice(0, 3);
   const relatedPosts = related.length >= 3 ? related : more.slice(0, 3);
 
-  // Extract only FAQs actually written in the article (supports H2/H3 section headings).
-  const faqHeadingPattern = /^#{2,3}\s+Frequently Asked Questions\b[^\n]*\n[\s\S]*?(?=^#{2,3}\s+(?!Frequently Asked Questions\b)|(?![\s\S]))/im;
-  const faqSectionMatch = post.content.match(faqHeadingPattern);
+  // Extract only FAQs actually written in the article, respecting the FAQ heading level.
+  const faqHeadingMatch = post.content.match(/^(#{2,3})\s+Frequently Asked Questions\b[^\n]*\n/im);
+  let faqSectionText: string | null = null;
+  if (faqHeadingMatch?.index !== undefined) {
+    const faqLevel = faqHeadingMatch[1].length;
+    const afterFaqHeading = post.content.slice(faqHeadingMatch.index + faqHeadingMatch[0].length);
+    const nextSectionPattern = faqLevel === 2
+      ? /^##\s+(?!Frequently Asked Questions\b)/m
+      : /^#{2,3}\s+(?!Frequently Asked Questions\b)/m;
+    const nextSection = afterFaqHeading.match(nextSectionPattern);
+    faqSectionText = post.content.slice(
+      faqHeadingMatch.index,
+      faqHeadingMatch.index + faqHeadingMatch[0].length + (nextSection?.index ?? afterFaqHeading.length),
+    );
+  }
   const parsedFaqs: { q: string; a: string }[] = [];
-  if (faqSectionMatch) {
-    const rawFaqContent = faqSectionMatch[0].replace(/^#{2,3}\s+Frequently Asked Questions\b[^\n]*\n+/i, "");
-    const qBlocks = rawFaqContent.split(/\n(?=#{3,4}\s+)/).map((block) => block.trim()).filter(Boolean);
+  if (faqSectionText && faqHeadingMatch) {
+    const rawFaqContent = faqSectionText.slice(faqHeadingMatch[0].length);
+    const qBlocks = rawFaqContent.split(/\n{1,2}(?=#{3,4}\s+)/).map((item) => item.trim()).filter(Boolean);
     for (const block of qBlocks) {
       const lines = block.split("\n").map((line) => line.trim()).filter(Boolean);
       const heading = lines[0]?.match(/^#{3,4}\s+(?:Q:\s*)?(.+)$/);
@@ -107,8 +119,8 @@ export default async function PostPage({ params }: Props) {
     }
   }
   const faqs = parsedFaqs;
-  const articleBodyContent = faqSectionMatch
-    ? post.content.replace(faqHeadingPattern, "").trim()
+  const articleBodyContent = faqSectionText
+    ? post.content.replace(faqSectionText, "").trim()
     : post.content;
 
   const contentHeadings = articleBodyContent
