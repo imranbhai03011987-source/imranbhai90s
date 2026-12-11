@@ -18,26 +18,27 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Wait until the test article is due, publish it, and remove this temporary workflow
+      - name: Publish when the test article is due and remove this temporary workflow
         shell: bash
         run: |
-          python - <<'PY'
-          import json, datetime, sys
+          state=$(python - <<'PY'
+          import json, datetime
           queue = json.load(open("bot/queue.json", encoding="utf-8"))
           now = datetime.datetime.now(datetime.timezone.utc)
           item = next((x for x in queue if x.get("id") == "post_art31" and not x.get("published")), None)
           if not item:
-              print("Test article is already published or missing; nothing to do.")
-              sys.exit(1)
-          due = datetime.datetime.fromisoformat(item["scheduledFor"].replace("Z", "+00:00"))
-          print(f"Current UTC: {now.isoformat()} | Scheduled UTC: {due.isoformat()}")
-          if now < due:
-              print("Not due yet; waiting for the next 5-minute check.")
-              sys.exit(2)
+              print("MISSING")
+          else:
+              due = datetime.datetime.fromisoformat(item["scheduledFor"].replace("Z", "+00:00"))
+              print("DUE" if now >= due else "WAIT")
+              print(f"Current UTC: {now.isoformat()} | Scheduled UTC: {due.isoformat()}")
           PY
-          result=$?
-          if [ "$result" -eq 2 ]; then exit 0; fi
-          if [ "$result" -ne 0 ]; then exit "$result"; fi
+          )
+          echo "$state"
+          if ! echo "$state" | grep -q '^DUE$'; then
+            echo "Test article is not due yet; the next scheduled check will try again."
+            exit 0
+          fi
           python bot/publish_daily.py
           git config user.name "90s TV Memories Cloud Bot"
           git config user.email "bot@90stvmemories.com"
