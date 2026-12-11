@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675">
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#10172b"/><stop offset="1" stop-color="#4b1e62"/></linearGradient>
+  <linearGradient id="screen" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd36e"/><stop offset="1" stop-color="#ff7b54"/></linearGradient>
+  <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="18"/></filter>
+</defs>
+<rect width="1200" height="675" fill="url(#bg)"/>
+<circle cx="170" cy="120" r="130" fill="#e65c9c" opacity=".18" filter="url(#shadow)"/>
+<circle cx="1030" cy="540" r="170" fill="#40d7c5" opacity=".15" filter="url(#shadow)"/>
+<g opacity=".2" stroke="#fff" stroke-width="2"><path d="M0 110H1200M0 565H1200M120 0V675M1080 0V675"/></g>
+<g transform="translate(120 115)">
+  <rect x="0" y="0" width="500" height="360" rx="34" fill="#161b2d" stroke="#f5d36b" stroke-width="9"/>
+  <rect x="28" y="28" width="444" height="290" rx="18" fill="url(#screen)"/>
+  <path d="M95 80h310M95 110h230" stroke="#fff" stroke-width="8" stroke-linecap="round" opacity=".45"/>
+  <circle cx="250" cy="200" r="78" fill="#fff" opacity=".2"/>
+  <path d="M225 154l80 46-80 46z" fill="#fff"/>
+  <rect x="175" y="360" width="150" height="24" rx="12" fill="#f5d36b"/>
+  <path d="M145 384h210l35 32H110z" fill="#f5d36b"/>
+  <circle cx="445" cy="338" r="7" fill="#40d7c5"/>
+</g>
+<g fill="#fff" font-family="Arial, Helvetica, sans-serif">
+  <text x="700" y="205" font-size="27" font-weight="700" letter-spacing="7" fill="#40d7c5">90s TV MEMORIES</text>
+  <text x="700" y="300" font-size="64" font-weight="900">COMMERCIALS</text>
+  <text x="700" y="375" font-size="64" font-weight="900" fill="#ffd36e">WE STILL</text>
+  <text x="700" y="450" font-size="64" font-weight="900">REMEMBER</text>
+  <text x="700" y="520" font-size="25" fill="#d9d9e8">A nostalgic trip through 1990s TV ads</text>
+</g>
+<g fill="#f5d36b"><circle cx="665" cy="155" r="7"/><circle cx="1090" cy="175" r="9"/><circle cx="650" cy="540" r="5"/></g>
+</svg>
