@@ -119,9 +119,9 @@ export default async function PostPage({ params }: Props) {
     }
   }
   const faqs = parsedFaqs;
-  const articleBodyContent = faqSectionText
+  const articleBodyContent = (faqSectionText
     ? post.content.replace(faqSectionText, "").trim()
-    : post.content;
+    : post.content).replace(/read the full untold story[.!]?/gi, "").trim();
 
   const contentHeadings = articleBodyContent
     .split("\n")
@@ -144,10 +144,10 @@ export default async function PostPage({ params }: Props) {
           data={[
             {
               "@context": "https://schema.org",
-              "@type": "BlogPosting",
+              "@type": "Article",
               headline: post.title,
               description: post.metaDescription || post.excerpt,
-              image: [abs(coverUrl(post))],
+              image: abs(coverUrl(post)),
               datePublished: post.createdAt,
               dateModified: post.updatedAt || post.createdAt,
               articleSection: post.category,
@@ -155,7 +155,7 @@ export default async function PostPage({ params }: Props) {
               wordCount: post.content.split(/\s+/).length,
               inLanguage: "en-US",
               mainEntityOfPage: abs(`/posts/${post.slug}`),
-              author: { "@type": "Organization", name: SITE_NAME, url: abs("/") },
+              author: { "@type": "Person", name: SITE_NAME },
               publisher: { "@type": "Organization", name: SITE_NAME, logo: { "@type": "ImageObject", url: abs("/icon.svg") } },
             },
             ...(faqs.length ? [{
