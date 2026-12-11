@@ -28,13 +28,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     : abs(image);
   const url = abs(`/posts/${post.slug}`);
 
-  // Clean article title and format strictly as "[Article Title] | 90s TV Memories"
+  // Prefer article-specific SEO metadata, with safe fallbacks.
   const baseTitle = post.title.trim().replace(/\s*\|\s*90s TV Memories.*$/i, "").trim();
-  const fullTitle = `${baseTitle} | 90s TV Memories`;
+  const fullTitle = post.seoTitle?.trim() || `${baseTitle} | 90s TV Memories`;
+  const description = post.metaDescription?.trim() || post.excerpt;
+  const imageAlt = post.imageAlt?.trim() || `Cover image for ${post.title} – 90s TV Memories`;
 
   return {
     title: { absolute: fullTitle },
-    description: post.excerpt,
+    description,
     keywords: post.tags?.length ? post.tags : [post.category, "90s TV", "Then and Now", "Untold Secrets", "1990s TV"],
     alternates: {
       canonical: url,
@@ -46,7 +48,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     },
     openGraph: {
       title: fullTitle,
-      description: post.excerpt,
+      description,
       type: "article",
       url,
       siteName: SITE_NAME,
@@ -62,11 +64,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
           width: 1200,
           height: 630,
           type: absImage.toLowerCase().endsWith(".svg") ? "image/svg+xml" : "image/jpeg",
-          alt: post.title,
+          alt: imageAlt,
         },
       ],
     },
-    twitter: { card: "summary_large_image", title: fullTitle, description: post.excerpt, images: [absImage] },
+    twitter: { card: "summary_large_image", title: fullTitle, description, images: [absImage] },
   };
 }
 
@@ -83,61 +85,41 @@ export default async function PostPage({ params }: Props) {
     .slice(0, 3);
   const relatedPosts = related.length >= 3 ? related : more.slice(0, 3);
 
-  const cleanShowName = post.title.split(/[:—–-]/)[0].trim();
-
-  // Extract custom FAQs from post.content if present
-  let parsedFaqs: { q: string; a: string }[] = [];
-  const faqSectionMatch = post.content.match(/## Frequently Asked Questions[\s\S]*?(?=\n## (?!Frequently)|$)/i);
+  // Extract only FAQs actually written in the article (supports H2/H3 section headings).
+  const faqHeadingPattern = /^#{2,3}\\s+Frequently Asked Questions\\b[^\\n]*\\n[\\s\\S]*?(?=^#{2,3}\\s+(?!Frequently Asked Questions\\b)|$)/im;
+  const faqSectionMatch = post.content.match(faqHeadingPattern);
+  const parsedFaqs: { q: string; a: string }[] = [];
   if (faqSectionMatch) {
-    const rawFaqContent = faqSectionMatch[0].replace(/^## Frequently Asked Questions[^\n]*\n+/i, "");
-    const qBlocks = rawFaqContent.split(/\n(?=### )/).map((b) => b.trim()).filter(Boolean);
+    const rawFaqContent = faqSectionMatch[0].replace(/^#{2,3}\\s+Frequently Asked Questions\\b[^\\n]*\\n+/i, "");
+    const qBlocks = rawFaqContent.split(/\\n(?=#{3,4}\\s+)/).map((block) => block.trim()).filter(Boolean);
     for (const block of qBlocks) {
-      if (block.startsWith("### ")) {
-        const lines = block.split("\n").map((l) => l.trim()).filter(Boolean);
-        const q = lines[0].slice(4).replace(/\*\*|\*/g, "").trim();
-        const a = lines
-          .slice(1)
-          .filter((l) => l !== "---" && l !== "***")
-          .join(" ")
-          .replace(/^>\s*/, "")
-          .replace(/\*\*([^*]+)\*\*/g, "$1")
-          .replace(/\*([^*]+)\*/g, "$1")
-          .trim();
-        if (q && a) {
-          parsedFaqs.push({ q, a });
-        }
-      }
+      const lines = block.split("\\n").map((line) => line.trim()).filter(Boolean);
+      const heading = lines[0]?.match(/^#{3,4}\\s+(?:Q:\\s*)?(.+)$/);
+      const q = heading?.[1]?.replace(/\\*\\*/g, "").trim() || "";
+      const a = lines.slice(1)
+        .filter((line) => line !== "---" && line !== "***")
+        .join(" ")
+        .replace(/^>\\s*/, "")
+        .replace(/\\*\\*([^*]+)\\*\\*/g, "$1")
+        .replace(/\\*([^*]+)\\*/g, "$1")
+        .trim();
+      if (q && a) parsedFaqs.push({ q, a });
     }
   }
-
+  const faqs = parsedFaqs;
   const articleBodyContent = faqSectionMatch
-    ? post.content.replace(/## Frequently Asked Questions[\s\S]*?(?=\n## (?!Frequently)|$)/i, "").trim()
+    ? post.content.replace(faqHeadingPattern, "").trim()
     : post.content;
 
   const contentHeadings = articleBodyContent
-    .split("\n")
-    .filter((l) => l.startsWith("## "))
-    .map((l) => {
-      const title = l.slice(3).trim();
-      const id = title.toLowerCase().replace(/[^\w\s-]/g, "").replace(/\s+/g, "-");
+    .split("\\n")
+    .filter((line) => line.startsWith("## "))
+    .map((line) => {
+      const title = line.slice(3).trim();
+      const id = title.toLowerCase().replace(/[^\\w\\s-]/g, "").replace(/\\s+/g, "-");
       return { title, id };
     })
-    .filter((h) => !h.title.toLowerCase().includes("frequently asked questions"));
-
-  const faqs = parsedFaqs.length > 0 ? parsedFaqs : [
-    {
-      q: `What is the untold story behind ${cleanShowName}?`,
-      a: `${cleanShowName} remains an iconic touchstone of 1990s television culture, packed with beloved storylines, memorable characters, and fascinating behind-the-scenes moments that shaped an entire generation.`,
-    },
-    {
-      q: `Where is the cast of ${cleanShowName} today in 2026?`,
-      a: `In 2026, the cast members have embarked on various creative ventures including directing, voice acting, fan conventions, and personal projects, while regularly reuniting to celebrate their enduring nostalgic legacy.`,
-    },
-    {
-      q: `Where can fans stream classic 90s episodes of ${cleanShowName}?`,
-      a: `Episodes of classic 1990s TV favorites are widely available across major US streaming platforms like Hulu, Max, Pluto TV, and Paramount+, alongside physical collector VHS tapes and DVD sets.`,
-    },
-  ];
+    .filter((heading) => !heading.title.toLowerCase().includes("frequently asked questions"));
 
   return (
     <div className="min-h-screen bg-[#0a0a23] text-white selection:bg-[#FF1493] selection:text-white">
@@ -150,9 +132,9 @@ export default async function PostPage({ params }: Props) {
           data={[
             {
               "@context": "https://schema.org",
-              "@type": "Article",
-              headline: post.title.slice(0, 110),
-              description: post.excerpt,
+              "@type": "BlogPosting",
+              headline: post.title,
+              description: post.metaDescription || post.excerpt,
               image: [abs(coverUrl(post))],
               datePublished: post.createdAt,
               dateModified: post.updatedAt || post.createdAt,
@@ -164,7 +146,7 @@ export default async function PostPage({ params }: Props) {
               author: { "@type": "Organization", name: SITE_NAME, url: abs("/") },
               publisher: { "@type": "Organization", name: SITE_NAME, logo: { "@type": "ImageObject", url: abs("/icon.svg") } },
             },
-            {
+            ...(faqs.length ? [{
               "@context": "https://schema.org",
               "@type": "FAQPage",
               mainEntity: faqs.map((f) => ({
@@ -172,14 +154,7 @@ export default async function PostPage({ params }: Props) {
                 name: f.q,
                 acceptedAnswer: { "@type": "Answer", text: f.a },
               })),
-            },
-            {
-              "@context": "https://schema.org",
-              "@type": "TVSeries",
-              name: cleanShowName,
-              description: post.excerpt,
-              genre: [post.category, "1990s Television", "Sitcom", "Drama"],
-            },
+            }] : []),
             breadcrumbLd([
               ["Home", "/"],
               ["Stories", "/blog"],
@@ -231,7 +206,11 @@ export default async function PostPage({ params }: Props) {
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={coverUrl(post)}
-                  alt={`Retro 90s TV scene from ${post.title}`}
+                  alt={post.imageAlt || `Retro 90s TV scene from ${post.title}`}
+                  width={1200}
+                  height={675}
+                  sizes="(max-width: 768px) 100vw, 1200px"
+                  decoding="async"
                   loading="eager"
                   fetchPriority="high"
                   className="h-full w-full object-cover"
@@ -293,23 +272,25 @@ export default async function PostPage({ params }: Props) {
 
               <Prose content={articleBodyContent} />
 
-              {/* Frequently Asked Questions Section (Matches JSON-LD FAQPage Schema) */}
-              <div id="article-faqs" className="my-10 scroll-mt-20 rounded-xl border-2 border-black/20 bg-black/5 p-6 sm:p-8">
-                <span className="font-mono text-xs font-bold uppercase tracking-widest text-[#FF1493]">
-                  📼 90s REWIND ARCHIVE FAQ
-                </span>
-                <h3 className="mt-2 font-head text-2xl sm:text-3xl font-bold uppercase tracking-wider text-black">
-                  Frequently Asked Questions
-                </h3>
-                <div className="mt-6 space-y-5">
-                  {faqs.map((f, i) => (
-                    <div key={i} className="border-b border-black/10 pb-4 last:border-0 last:pb-0">
-                      <h4 className="font-sans text-base font-bold text-[#1a0a3a]">Q: {f.q}</h4>
-                      <p className="mt-2 font-serif text-sm leading-relaxed text-[#2d224d]">{f.a}</p>
-                    </div>
-                  ))}
+              {/* Only display FAQs when the article contains real matching questions and answers. */}
+              {faqs.length > 0 && (
+                <div id="article-faqs" className="my-10 scroll-mt-20 rounded-xl border-2 border-black/20 bg-black/5 p-6 sm:p-8">
+                  <span className="font-mono text-xs font-bold uppercase tracking-widest text-[#FF1493]">
+                    📼 90s REWIND ARCHIVE FAQ
+                  </span>
+                  <h3 className="mt-2 font-head text-2xl sm:text-3xl font-bold uppercase tracking-wider text-black">
+                    Frequently Asked Questions
+                  </h3>
+                  <div className="mt-6 space-y-5">
+                    {faqs.map((f, i) => (
+                      <div key={i} className="border-b border-black/10 pb-4 last:border-0 last:pb-0">
+                        <h4 className="font-sans text-base font-bold text-[#1a0a3a]">Q: {f.q}</h4>
+                        <p className="mt-2 font-serif text-sm leading-relaxed text-[#2d224d]">{f.a}</p>
+                      </div>
+                    ))}
+                  </div>
                 </div>
-              </div>
+              )}
 
               {/* Internal Linking: 3 Related 90s TV Articles */}
               <div className="my-10 border-t-2 border-black/15 pt-8">
@@ -328,7 +309,7 @@ export default async function PostPage({ params }: Props) {
                     >
                       <div className="relative aspect-[16/10] overflow-hidden rounded bg-black">
                         {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img src={coverUrl(r)} alt={r.title} className="h-full w-full object-cover group-hover:scale-105 transition" />
+                        <img src={coverUrl(r)} alt={r.imageAlt || `${r.title} – related 90s TV story cover`} width={400} height={250} loading="lazy" decoding="async" className="h-full w-full object-cover group-hover:scale-105 transition" />
                       </div>
                       <span className="mt-2 font-mono text-[10px] uppercase text-[#FF1493] font-bold">{r.category}</span>
                       <h4 className="mt-1 font-head text-base font-bold leading-tight text-black group-hover:text-[#FF1493] transition line-clamp-2">
@@ -379,25 +360,6 @@ export default async function PostPage({ params }: Props) {
                     <span>↗</span>
                   </a>
                 </div>
-              </div>
-
-              {/* High-CTR Monetag Direct Ad Banner inside Article */}
-              <div className="my-10 rounded-lg border-2 border-dashed border-[#2b4886]/40 bg-amber-50/80 p-6 text-center shadow-sm">
-                <span className="inline-block rounded bg-amber-400 px-3 py-1 font-condensed text-xs font-bold uppercase tracking-wider text-slate-900">
-                  Trending Nostalgia
-                </span>
-                <p className="mt-2.5 font-serif text-xl font-bold text-navy">
-                  Explore More Untold 90s TV Secrets &amp; Shocking Behind-The-Scenes Scandals
-                </p>
-                <p className="mt-1 text-xs text-slate">Discover what really happened to your favorite childhood icons today.</p>
-                <a
-                  href="https://uplcm.com/4/12216602"
-                  target="_blank"
-                  rel="noopener noreferrer nofollow"
-                  className="mt-4 inline-flex items-center gap-2 rounded bg-navy px-8 py-3.5 font-serif text-base font-bold text-white shadow-md transition hover:bg-navy/90 hover:scale-[1.02]"
-                >
-                  <span>Click to Read Next Story »</span>
-                </a>
               </div>
 
               {post.tags && post.tags.length > 0 && (
