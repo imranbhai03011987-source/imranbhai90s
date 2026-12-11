@@ -12,6 +12,9 @@ export interface Post {
   theme: ThemeKey;
   imageUrl?: string;
   tags?: string[];
+  seoTitle?: string;
+  metaDescription?: string;
+  imageAlt?: string;
   status: "published" | "draft";
   createdAt: string;
   updatedAt: string;
