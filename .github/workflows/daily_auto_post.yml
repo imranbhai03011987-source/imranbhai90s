@@ -2,9 +2,13 @@ name: Daily 90s TV Memories Publisher
 
 on:
   schedule:
-    # Runs hourly to check if a scheduled article is due for publication
+    # Hourly check for normal scheduled articles
     - cron: '0 * * * *'
-  workflow_dispatch: # Allows manual 1-click execution anytime from GitHub Actions tab
+  workflow_dispatch:
+  push:
+    # A newly added queue item also starts a one-time delayed publish run
+    paths:
+      - 'bot/queue.json'
 
 permissions:
   contents: write
@@ -23,10 +27,16 @@ jobs:
         with:
           python-version: '3.12'
 
+      - name: Wait five minutes after a new queue entry
+        if: github.event_name == 'push' && github.actor != 'github-actions[bot]'
+        run: sleep 300
+
       - name: Run Daily Article Publisher
+        if: github.event_name != 'push' || github.actor != 'github-actions[bot]'
         run: python bot/publish_daily.py
 
       - name: Commit and Push Changes
+        if: github.event_name != 'push' || github.actor != 'github-actions[bot]'
         run: |
           git config --global user.name "90s TV Memories Cloud Bot"
           git config --global user.email "bot@90stvmemories.com"
