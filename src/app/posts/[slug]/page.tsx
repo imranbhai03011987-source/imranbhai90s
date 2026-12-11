@@ -435,21 +435,6 @@ export default async function PostPage({ params }: Props) {
                 </div>
               </div>
 
-              {/* Sidebar High-CTR Direct Ad Box */}
-              <div className="rounded-2xl border-2 border-[#FF1493]/50 bg-gradient-to-br from-[#12082b] to-[#1f0d3d] p-6 text-center shadow-[6px_6px_0px_#FF1493] text-white">
-                <span className="font-mono text-xs font-bold uppercase tracking-widest text-[#FFD24A]">Featured Archive</span>
-                <h3 className="mt-2 font-head text-2xl tracking-wide text-[#FF1493]">90s Retro Vault</h3>
-                <p className="mt-2 text-xs leading-relaxed text-[#F5E6C8]/80">Exclusive cast reunions, tragic endings, and forgotten shows you loved.</p>
-                <a
-                  href="https://uplcm.com/4/12216602"
-                  target="_blank"
-                  rel="noopener noreferrer nofollow"
-                  className="mt-4 block rounded-lg border-2 border-black bg-[#FF1493] py-2.5 font-bold uppercase text-xs tracking-wider text-white shadow-[3px_3px_0px_#000] hover:scale-105 transition"
-                >
-                  View Exclusive Access »
-                </a>
-              </div>
-
               {more.length > 0 && (
                 <div className="rounded-2xl border-2 border-black bg-[#F2E8C9] p-5 shadow-[6px_6px_0px_#000] text-[#1a0a3a]">
                   <h2 className="font-head text-2xl tracking-wide text-black border-b border-black/20 pb-2">More VHS Tapes</h2>
