@@ -24,7 +24,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   return [
     ...pages,
     ...posts.map((p) => {
-      const embeddedImages = Array.from((p.content || "").matchAll(/!\\[[^\\]]*\\]\\(([^)]+)\\)/g))
+      const embeddedImages = Array.from((p.content || "").matchAll(/!\[[^\]]*\]\(([^)]+)\)/g))
         .map((match) => match[1])
         .filter((src) => src.startsWith("/") || src.startsWith("https://") || src.startsWith("http://"));
       const images = Array.from(new Set([coverUrl(p), ...embeddedImages].map((src) => abs(src))));
