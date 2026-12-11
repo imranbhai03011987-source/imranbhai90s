@@ -1,6 +1,8 @@
 import type { MetadataRoute } from "next";
 import { SITE_URL } from "../lib/site";
 import { getStoryPosts } from "../lib/posts";
+import { coverUrl } from "../lib/stock";
+import { abs } from "../lib/seo";
 
 export const revalidate = 3600;
 
@@ -21,11 +23,18 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   ];
   return [
     ...pages,
-    ...posts.map((p) => ({
-      url: `${SITE_URL}/posts/${p.slug}`,
-      lastModified: new Date(p.updatedAt || p.createdAt),
-      changeFrequency: "monthly" as const,
-      priority: 0.8,
-    })),
+    ...posts.map((p) => {
+      const embeddedImages = Array.from((p.content || "").matchAll(/!\\[[^\\]]*\\]\\(([^)]+)\\)/g))
+        .map((match) => match[1])
+        .filter((src) => src.startsWith("/") || src.startsWith("https://") || src.startsWith("http://"));
+      const images = Array.from(new Set([coverUrl(p), ...embeddedImages].map((src) => abs(src))));
+      return {
+        url: `${SITE_URL}/posts/${p.slug}`,
+        lastModified: new Date(p.updatedAt || p.createdAt),
+        changeFrequency: "monthly" as const,
+        priority: 0.8,
+        images,
+      };
+    }),
   ];
 }
