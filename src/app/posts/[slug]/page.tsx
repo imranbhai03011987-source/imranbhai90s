@@ -82,20 +82,23 @@ export default async function PostPage({ params }: Props) {
   // 3 Related Articles for Internal Linking
   const related = allStories
     .filter((p) => p.id !== post.id && (p.category === post.category || p.tags?.some((t) => post.tags?.includes(t))))
-    .slice(0, 3);
-  const relatedPosts = related.length >= 3 ? related : more.slice(0, 3);
+    .slice(0, 6);
+  const relatedPosts = related.length >= 6 ? related : [...related, ...more.filter((p) => !related.some((r) => r.id === p.id))].slice(0, 6);
+
+  // Remove the repetitive promotional phrase before rendering or extracting FAQs.
+  const articleContent = post.content.replace(/read the full untold story[.!]?/gi, "").trim();
 
   // Extract only FAQs actually written in the article, respecting the FAQ heading level.
-  const faqHeadingMatch = post.content.match(/^(#{2,3})\s+Frequently Asked Questions\b[^\n]*\n/im);
+  const faqHeadingMatch = articleContent.match(/^(#{2,3})\s+Frequently Asked Questions\b[^\n]*\n/im);
   let faqSectionText: string | null = null;
   if (faqHeadingMatch?.index !== undefined) {
     const faqLevel = faqHeadingMatch[1].length;
-    const afterFaqHeading = post.content.slice(faqHeadingMatch.index + faqHeadingMatch[0].length);
+    const afterFaqHeading = articleContent.slice(faqHeadingMatch.index + faqHeadingMatch[0].length);
     const nextSectionPattern = faqLevel === 2
       ? /^##\s+(?!Frequently Asked Questions\b)/m
       : /^#{2,3}\s+(?!Frequently Asked Questions\b)/m;
     const nextSection = afterFaqHeading.match(nextSectionPattern);
-    faqSectionText = post.content.slice(
+    faqSectionText = articleContent.slice(
       faqHeadingMatch.index,
       faqHeadingMatch.index + faqHeadingMatch[0].length + (nextSection?.index ?? afterFaqHeading.length),
     );
@@ -120,8 +123,8 @@ export default async function PostPage({ params }: Props) {
   }
   const faqs = parsedFaqs;
   const articleBodyContent = (faqSectionText
-    ? post.content.replace(faqSectionText, "").trim()
-    : post.content).replace(/read the full untold story[.!]?/gi, "").trim();
+    ? articleContent.replace(faqSectionText, "").trim()
+    : articleContent;
 
   const contentHeadings = articleBodyContent
     .split("\n")
@@ -314,7 +317,7 @@ export default async function PostPage({ params }: Props) {
                 <h3 className="mt-1 font-head text-2xl sm:text-3xl font-bold uppercase tracking-wider text-black">
                   More Untold Stories You&apos;ll Love
                 </h3>
-                <div className="mt-6 grid gap-4 sm:grid-cols-3">
+                <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                   {relatedPosts.map((r) => (
                     <Link
                       key={r.id}
