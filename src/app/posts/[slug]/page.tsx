@@ -86,7 +86,7 @@ export default async function PostPage({ params }: Props) {
   const relatedPosts = related.length >= 3 ? related : more.slice(0, 3);
 
   // Extract only FAQs actually written in the article (supports H2/H3 section headings).
-  const faqHeadingPattern = /^#{2,3}\s+Frequently Asked Questions\b[^\n]*\n[\s\S]*?(?=^#{2,3}\s+(?!Frequently Asked Questions\b)|$)/im;
+  const faqHeadingPattern = /^#{2,3}\s+Frequently Asked Questions\b[^\n]*\n[\s\S]*?(?=^#{2,3}\s+(?!Frequently Asked Questions\b)|(?![\s\S]))/im;
   const faqSectionMatch = post.content.match(faqHeadingPattern);
   const parsedFaqs: { q: string; a: string }[] = [];
   if (faqSectionMatch) {
@@ -256,11 +256,13 @@ export default async function PostPage({ params }: Props) {
                           </a>
                         </li>
                       ))}
-                      <li>
-                        <a href="#article-faqs" className="hover:text-[#FF1493] hover:underline transition">
-                          Frequently Asked Questions (FAQ)
-                        </a>
-                      </li>
+                      {faqs.length > 0 && (
+                        <li>
+                          <a href="#article-faqs" className="hover:text-[#FF1493] hover:underline transition">
+                            Frequently Asked Questions (FAQ)
+                          </a>
+                        </li>
+                      )}
                     </ol>
                   </nav>
                 </div>
