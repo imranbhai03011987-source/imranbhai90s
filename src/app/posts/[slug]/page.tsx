@@ -86,22 +86,22 @@ export default async function PostPage({ params }: Props) {
   const relatedPosts = related.length >= 3 ? related : more.slice(0, 3);
 
   // Extract only FAQs actually written in the article (supports H2/H3 section headings).
-  const faqHeadingPattern = /^#{2,3}\\s+Frequently Asked Questions\\b[^\\n]*\\n[\\s\\S]*?(?=^#{2,3}\\s+(?!Frequently Asked Questions\\b)|$)/im;
+  const faqHeadingPattern = /^#{2,3}\s+Frequently Asked Questions\b[^\n]*\n[\s\S]*?(?=^#{2,3}\s+(?!Frequently Asked Questions\b)|$)/im;
   const faqSectionMatch = post.content.match(faqHeadingPattern);
   const parsedFaqs: { q: string; a: string }[] = [];
   if (faqSectionMatch) {
-    const rawFaqContent = faqSectionMatch[0].replace(/^#{2,3}\\s+Frequently Asked Questions\\b[^\\n]*\\n+/i, "");
-    const qBlocks = rawFaqContent.split(/\\n(?=#{3,4}\\s+)/).map((block) => block.trim()).filter(Boolean);
+    const rawFaqContent = faqSectionMatch[0].replace(/^#{2,3}\s+Frequently Asked Questions\b[^\n]*\n+/i, "");
+    const qBlocks = rawFaqContent.split(/\n(?=#{3,4}\s+)/).map((block) => block.trim()).filter(Boolean);
     for (const block of qBlocks) {
-      const lines = block.split("\\n").map((line) => line.trim()).filter(Boolean);
-      const heading = lines[0]?.match(/^#{3,4}\\s+(?:Q:\\s*)?(.+)$/);
-      const q = heading?.[1]?.replace(/\\*\\*/g, "").trim() || "";
+      const lines = block.split("\n").map((line) => line.trim()).filter(Boolean);
+      const heading = lines[0]?.match(/^#{3,4}\s+(?:Q:\s*)?(.+)$/);
+      const q = heading?.[1]?.replace(/\*\*/g, "").trim() || "";
       const a = lines.slice(1)
         .filter((line) => line !== "---" && line !== "***")
         .join(" ")
-        .replace(/^>\\s*/, "")
-        .replace(/\\*\\*([^*]+)\\*\\*/g, "$1")
-        .replace(/\\*([^*]+)\\*/g, "$1")
+        .replace(/^>\s*/, "")
+        .replace(/\*\*([^*]+)\*\*/g, "$1")
+        .replace(/\*([^*]+)\*/g, "$1")
         .trim();
       if (q && a) parsedFaqs.push({ q, a });
     }
@@ -112,11 +112,11 @@ export default async function PostPage({ params }: Props) {
     : post.content;
 
   const contentHeadings = articleBodyContent
-    .split("\\n")
+    .split("\n")
     .filter((line) => line.startsWith("## "))
     .map((line) => {
       const title = line.slice(3).trim();
-      const id = title.toLowerCase().replace(/[^\\w\\s-]/g, "").replace(/\\s+/g, "-");
+      const id = title.toLowerCase().replace(/[^\w\s-]/g, "").replace(/\s+/g, "-");
       return { title, id };
     })
     .filter((heading) => !heading.title.toLowerCase().includes("frequently asked questions"));
