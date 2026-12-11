@@ -68,7 +68,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
         },
       ],
     },
-    twitter: { card: "summary_large_image", title: fullTitle, description, images: [absImage] },
+    twitter: { card: "summary_large_image", title: fullTitle, description, images: [{ url: absImage, alt: imageAlt }] },
   };
 }
 
@@ -139,7 +139,7 @@ export default async function PostPage({ params }: Props) {
       <ViewBeacon slug={post.slug} />
 
       <main className="relative z-10 w-full max-w-full overflow-x-hidden bg-gradient-to-b from-[#1a0a3a] via-[#10082b] to-[#0a0a23] pb-24">
-        {/* Comprehensive JSON-LD: Article, BreadcrumbList, FAQPage, TVSeries */}
+        {/* Structured data: BlogPosting, BreadcrumbList and only article-authored FAQs. */}
         <JsonLd
           data={[
             {
