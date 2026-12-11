@@ -62,7 +62,7 @@ export function Prose({ content }: { content: string }) {
                 <video src={firstLineMedia[2]} controls playsInline preload="metadata" aria-label={captionText || undefined} />
               ) : (
                 // eslint-disable-next-line @next/next/no-img-element
-                <img src={firstLineMedia[2]} alt={firstLineMedia[1] || captionText} loading="lazy" />
+                <img src={firstLineMedia[2]} alt={firstLineMedia[1]?.trim() || captionText || "Illustration related to 1990s television nostalgia"} loading="lazy" decoding="async" />
               )}
               {captionText && <figcaption>{captionText}</figcaption>}
             </figure>
