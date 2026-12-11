@@ -61,7 +61,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
           url: absImage,
           width: 1200,
           height: 630,
-          type: "image/jpeg",
+          type: absImage.toLowerCase().endsWith(".svg") ? "image/svg+xml" : "image/jpeg",
           alt: post.title,
         },
       ],
