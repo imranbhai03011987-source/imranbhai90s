@@ -12,7 +12,7 @@ export const revalidate = 60;
 
 export const metadata = {
   title: { absolute: "90s TV Memories — Cast Updates, BTS Secrets & Nostalgia" },
-  description: "Discover where your favorite 90s TV stars are today. Cast then & now updates, behind-the-scenes secrets, and nostalgic stories from Friends, Fresh Prince, Full House & more. Updated 2026.",
+  description: "Find out where 90s TV stars are now with cast updates, behind-the-scenes stories, and nostalgic looks at Friends, Full House, and more.",
   alternates: { canonical: "/" },
 };
 
