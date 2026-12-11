@@ -78,24 +78,27 @@ export default async function PostPage({ params }: Props) {
   if (!post) notFound();
 
   const allStories = await getStoryPosts();
-  const more = allStories.filter((p) => p.id !== post.id).slice(0, 6);
-  // 3 Related Articles for Internal Linking
+  const more = allStories.filter((p) => p.id !== post.id);
+  // Up to 6 contextually related articles for stronger internal discovery
   const related = allStories
     .filter((p) => p.id !== post.id && (p.category === post.category || p.tags?.some((t) => post.tags?.includes(t))))
-    .slice(0, 3);
-  const relatedPosts = related.length >= 3 ? related : more.slice(0, 3);
+    .slice(0, 6);
+  const relatedPosts = related.length >= 6 ? related : [...related, ...more.filter((p) => !related.some((r) => r.id === p.id))].slice(0, 6);
+
+  // Clean repetitive promotional copy before rendering and FAQ parsing; stored article content remains untouched.
+  const articleContent = post.content.replace(/read the full untold story[.!]?/gi, "").trim();
 
   // Extract only FAQs actually written in the article, respecting the FAQ heading level.
-  const faqHeadingMatch = post.content.match(/^(#{2,3})\s+Frequently Asked Questions\b[^\n]*\n/im);
+  const faqHeadingMatch = articleContent.match(/^(#{2,3})\s+Frequently Asked Questions\b[^\n]*\n/im);
   let faqSectionText: string | null = null;
   if (faqHeadingMatch?.index !== undefined) {
     const faqLevel = faqHeadingMatch[1].length;
-    const afterFaqHeading = post.content.slice(faqHeadingMatch.index + faqHeadingMatch[0].length);
+    const afterFaqHeading = articleContent.slice(faqHeadingMatch.index + faqHeadingMatch[0].length);
     const nextSectionPattern = faqLevel === 2
       ? /^##\s+(?!Frequently Asked Questions\b)/m
       : /^#{2,3}\s+(?!Frequently Asked Questions\b)/m;
     const nextSection = afterFaqHeading.match(nextSectionPattern);
-    faqSectionText = post.content.slice(
+    faqSectionText = articleContent.slice(
       faqHeadingMatch.index,
       faqHeadingMatch.index + faqHeadingMatch[0].length + (nextSection?.index ?? afterFaqHeading.length),
     );
@@ -120,8 +123,8 @@ export default async function PostPage({ params }: Props) {
   }
   const faqs = parsedFaqs;
   const articleBodyContent = faqSectionText
-    ? post.content.replace(faqSectionText, "").trim()
-    : post.content;
+    ? articleContent.replace(faqSectionText, "").trim()
+    : articleContent;
 
   const contentHeadings = articleBodyContent
     .split("\n")
@@ -144,10 +147,10 @@ export default async function PostPage({ params }: Props) {
           data={[
             {
               "@context": "https://schema.org",
-              "@type": "BlogPosting",
+              "@type": "Article",
               headline: post.title,
               description: post.metaDescription || post.excerpt,
-              image: [abs(coverUrl(post))],
+              image: abs(coverUrl(post)),
               datePublished: post.createdAt,
               dateModified: post.updatedAt || post.createdAt,
               articleSection: post.category,
@@ -155,8 +158,8 @@ export default async function PostPage({ params }: Props) {
               wordCount: post.content.split(/\s+/).length,
               inLanguage: "en-US",
               mainEntityOfPage: abs(`/posts/${post.slug}`),
-              author: { "@type": "Organization", name: SITE_NAME, url: abs("/") },
-              publisher: { "@type": "Organization", name: SITE_NAME, logo: { "@type": "ImageObject", url: abs("/icon.svg") } },
+              author: { "@type": "Organization", name: "90s TV Memories", url: abs("/") },
+              publisher: { "@type": "Organization", name: "90s TV Memories", logo: { "@type": "ImageObject", url: abs("/icon.svg") } },
             },
             ...(faqs.length ? [{
               "@context": "https://schema.org",

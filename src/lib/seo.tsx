@@ -3,7 +3,7 @@ import { SITE_URL } from "./site";
 export const SITE_NAME = "90s TV Memories";
 export const SITE_TAGLINE = "Saturday morning cartoons, TGIF sitcoms, VHS rentals and the TV moments that raised a generation";
 export const DEFAULT_DESC =
-  "Explore 90s TV nostalgia: TGIF sitcoms, Saturday morning cartoons, cast then and now updates, and untold secrets behind the iconic shows of the 1990s decade.";
+  "Find out where 90s TV stars are now with cast updates, behind-the-scenes stories, and nostalgic looks at Friends, Full House, and more.";
 export const OG_IMAGE = "/images/stock/banner.jpg";
 
 export const abs = (path: string) => {
