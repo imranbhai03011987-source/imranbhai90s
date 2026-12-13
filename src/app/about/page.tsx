@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Footer, Header } from "../../components/SiteChrome";
 import { Banner } from "../../components/Blocks";
-import { getPublished } from "../../lib/posts";
+import { getStoryPosts } from "../../lib/posts";
 import { JsonLd, breadcrumbLd, abs } from "../../lib/seo";
 
 export const metadata: Metadata = {
@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 };
 
 
-export const revalidate = 300;
+export const revalidate = 60;
 
 const topics = [
   ["🥣", "Cartoons", "Saturday mornings, cereal bowls and theme songs you can still sing."],
@@ -36,7 +36,7 @@ const faqs = [
 ];
 
 export default async function About() {
-  const posts = await getPublished();
+  const posts = await getStoryPosts();
   const categories = new Set(posts.map((p) => p.category)).size;
   const email = process.env.NEXT_PUBLIC_CONTACT_EMAIL;
 

@@ -37,7 +37,7 @@ export default function Disclaimer() {
                 Disclaimer & Fair Use Statement
               </h1>
               <p className="mt-2 font-mono text-xs text-[#F5E6C8]/60">
-                Last Updated: 2026 Edition | Effective Date: January 1, 2026
+                Last Updated: December 13, 2026
               </p>
             </div>
 
@@ -46,7 +46,7 @@ export default function Disclaimer() {
                 1. Independent Fan Website Notice
               </h2>
               <p>
-                <strong>90s TV Memories</strong> (<Link href="/" className="text-[#00D9FF] underline">www.90stvmemories.com</Link>) is an independent, non-commercial entertainment and cultural retrospective website created by fans, for fans.
+                <strong>90s TV Memories</strong> (<Link href="/" className="text-[#00D9FF] underline">www.90stvmemories.com</Link>) is an independent editorial fan website created by fans, for fans. The site may be supported by advertising, including Google AdSense; advertising does not imply affiliation with or endorsement by any television network or studio.
               </p>
               <p>
                 We are <strong>NOT</strong> affiliated with, associated with, authorized by, endorsed by, or in any way officially connected with the American Broadcasting Company (ABC), National Broadcasting Company (NBC), CBS Broadcasting Inc., Fox Broadcasting Company, Warner Bros. Discovery, The Walt Disney Company, Paramount Global, Sony Pictures Entertainment, or any of their subsidiaries or affiliates.
@@ -83,7 +83,7 @@ export default function Disclaimer() {
                 </p>
               </div>
               <p>
-                All episode stills, cast photos, and retro screenshots featured on this site are used under Fair Use for transformative editorial purposes, including biographical cast updates, retrospective critique, and nostalgic analysis.
+                Some copyrighted names, images, clips, or other materials may appear in commentary, criticism, reporting, or historical discussion. Whether a particular use qualifies as fair use depends on the specific facts and applicable law; this notice does not automatically make any use fair or grant permission. We aim to use material only where we have permission, a licence, or a reasonable legal basis. Rights holders may contact us through the Contact Us page for review.
               </p>
             </section>
 
