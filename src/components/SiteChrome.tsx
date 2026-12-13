@@ -68,7 +68,7 @@ export const NAV = [
   ["Home", "/"],
   ["Shows", "/blog?cat=90s+TV+Sitcoms"],
   ["Quizzes", "/quizzes"],
-  ["Shop", "/features"],
+  ["Top Picks", "/features"],
   ["About", "/about"],
   ["Contact", "/contact"],
 ] as const;
