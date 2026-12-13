@@ -10,12 +10,6 @@ export function Cover({ post, big = false }: { post: Post; big?: boolean }) {
       <img
         src={coverUrl(post)}
         alt={post.imageAlt || `${post.title} – 90s TV Memories article cover`}
-        onError={(event) => {
-          const image = event.currentTarget;
-          if (!image.src.endsWith("/images/articles/forgotten-90s-shows.jpg")) {
-            image.src = "/images/articles/forgotten-90s-shows.jpg";
-          }
-        }}
         width={800}
         height={500}
         loading="lazy"
