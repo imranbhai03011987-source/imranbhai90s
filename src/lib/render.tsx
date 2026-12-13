@@ -67,11 +67,6 @@ export function Prose({ content }: { content: string }) {
                   alt={firstLineMedia[1]?.trim() || captionText || "Illustration related to 1990s television nostalgia"}
                   loading="lazy"
                   decoding="async"
-                  onError={(event) => {
-                    const image = event.currentTarget;
-                    const fallback = "/images/articles/forgotten-90s-shows.jpg";
-                    if (!image.src.endsWith(fallback)) image.src = fallback;
-                  }}
                 />
               )}
               {captionText && <figcaption>{captionText}</figcaption>}
