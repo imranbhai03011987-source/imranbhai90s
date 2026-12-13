@@ -222,6 +222,12 @@ export default async function PostPage({ params }: Props) {
                 <img
                   src={coverUrl(post)}
                   alt={post.imageAlt || `Retro 90s TV scene from ${post.title}`}
+                  onError={(event) => {
+                    const image = event.currentTarget;
+                    if (!image.src.endsWith("/images/articles/forgotten-90s-shows.jpg")) {
+                      image.src = "/images/articles/forgotten-90s-shows.jpg";
+                    }
+                  }}
                   width={1200}
                   height={675}
                   sizes="(max-width: 768px) 100vw, 1200px"
