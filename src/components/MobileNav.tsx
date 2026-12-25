@@ -89,14 +89,6 @@ export function MobileNav({ items }: { items: readonly (readonly [string, string
                 <span className="rounded bg-[#1877F2] px-2 py-0.5 text-[10px] text-white">2.5K Fans</span>
               </a>
             </div>
-            <div className="pt-2">
-              <Link
-                href="/admin/login"
-                className="block w-full text-center rounded-lg border-2 border-[#FF1493] bg-[#FF1493]/10 py-2.5 font-bold uppercase text-xs tracking-widest text-[#FF1493] hover:bg-[#FF1493] hover:text-white transition"
-              >
-                Admin Login
-              </Link>
-            </div>
           </div>
         </nav>
       )}

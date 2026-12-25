@@ -179,12 +179,6 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ c
               </a>
             </div>
 
-            <Link
-              href="/admin/login"
-              className="hidden sm:inline-flex rounded-full border-2 border-[#FF1493] bg-[#0a0a23] px-3.5 py-1.5 font-bold uppercase text-xs tracking-widest text-[#FF1493] shadow-[0_0_15px_rgba(255,20,147,0.5)] hover:bg-[#FF1493] hover:text-white transition duration-200 hover:shadow-[0_0_25px_rgba(255,20,147,0.85)]"
-            >
-              LOGIN
-            </Link>
             <Link href="/blog" aria-label="Search stories" className="grid h-9 w-9 place-items-center text-[#00D9FF] hover:text-[#FF1493] transition">
               <Search className="h-5 w-5" />
             </Link>
