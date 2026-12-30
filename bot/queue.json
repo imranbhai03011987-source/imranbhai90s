@@ -1087,8 +1087,12 @@
             "90s Mystery TV",
             "Then and Now 2026"
         ],
-        "published": false,
-        "scheduledFor": "2026-12-30T15:00:00Z"
+        "published": true,
+        "scheduledFor": "2026-12-30T15:00:00Z",
+        "createdAt": "2026-12-30T15:56:42.192787+00:00",
+        "updatedAt": "2026-12-30T15:56:42.192787+00:00",
+        "status": "published",
+        "publishedAt": "2026-12-30T15:56:42.192787+00:00"
     },
     {
         "id": "post_art41",
