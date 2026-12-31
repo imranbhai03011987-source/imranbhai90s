@@ -1116,8 +1116,12 @@
             "Jennifer Love Hewitt",
             "90s Teen Drama"
         ],
-        "published": false,
-        "scheduledFor": "2026-12-31T15:00:00Z"
+        "published": true,
+        "scheduledFor": "2026-12-31T15:00:00Z",
+        "createdAt": "2026-12-31T18:34:41.597337+00:00",
+        "updatedAt": "2026-12-31T18:34:41.597337+00:00",
+        "status": "published",
+        "publishedAt": "2026-12-31T18:34:41.597337+00:00"
     },
     {
         "id": "post_art42",
