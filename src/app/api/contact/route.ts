@@ -14,11 +14,25 @@ function device(ua: string) {
 }
 
 export async function POST(req: NextRequest) {
-  let body: { kind?: string; subject?: string; page?: string; fields?: Record<string, unknown>; website?: string };
-  try {
-    body = JSON.parse(await req.text());
-  } catch {
-    return NextResponse.json({ error: "Bad request" }, { status: 400 });
+  const ct = req.headers.get("content-type") ?? "";
+  let body: { kind?: string; subject?: string; page?: string; fields?: Record<string, unknown>; website?: string } = {};
+  let isFormSubmit = false;
+
+  if (ct.includes("application/x-www-form-urlencoded") || ct.includes("multipart/form-data")) {
+    isFormSubmit = true;
+    try {
+      const fd = await req.formData();
+      const emailVal = String(fd.get("email") ?? "").trim();
+      body = { kind: "subscribe", subject: "Newsletter Signup", fields: { email: emailVal } };
+    } catch {
+      return NextResponse.json({ error: "Bad request" }, { status: 400 });
+    }
+  } else {
+    try {
+      body = JSON.parse(await req.text());
+    } catch {
+      return NextResponse.json({ error: "Bad request" }, { status: 400 });
+    }
   }
   // honeypot: real visitors never fill this hidden field
   if (body.website) return NextResponse.json({ ok: true });
@@ -48,5 +62,8 @@ export async function POST(req: NextRequest) {
     read: false,
     createdAt: new Date().toISOString(),
   });
+  if (isFormSubmit) {
+    return NextResponse.redirect(new URL("/contact?subscribed=1", req.url), 303);
+  }
   return NextResponse.json({ ok: true });
 }

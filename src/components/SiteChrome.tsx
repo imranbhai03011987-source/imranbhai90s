@@ -57,9 +57,6 @@ export function Socials({ className = "" }: { className?: string }) {
         <Facebook className="h-4 w-4" />
         <span className="text-[10px] font-bold">Full House (2.5K)</span>
       </a>
-      <Link href="/contact" aria-label="Follow on Pinterest" className="hover:text-[#00D9FF] transition"><Pinterest className="h-4 w-4" /></Link>
-      <Link href="/contact" aria-label="Follow on Instagram" className="hover:text-[#00D9FF] transition"><Instagram className="h-4 w-4" /></Link>
-      <Link href="/contact" aria-label="Follow on Twitter" className="hover:text-[#00D9FF] transition"><Twitter className="h-4 w-4" /></Link>
     </div>
   );
 }
