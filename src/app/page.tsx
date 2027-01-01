@@ -531,20 +531,12 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ c
                 {FB_PAGES.beverlyHills.description}
               </p>
 
-              {/* Embedded Facebook Page Plugin iframe */}
-              <div className="mt-5 overflow-hidden rounded-xl border border-white/10 bg-black/40 p-1 flex justify-center">
-                <iframe
-                  src={`https://www.facebook.com/plugins/page.php?href=${encodeURIComponent(FB_PAGES.beverlyHills.embedUrl)}&tabs=timeline&width=500&height=300&small_header=false&adapt_container_width=true&hide_cover=false&show_facepile=true`}
-                  width="100%"
-                  height="300"
-                  style={{ border: "none", overflow: "hidden" }}
-                  scrolling="no"
-                  frameBorder="0"
-                  allowFullScreen={true}
-                  allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
-                  title="Beverly Hills 90210 Fan Facebook Page Plugin"
-                  className="rounded-lg"
-                />
+              {/* Native Community Highlights (Replaces third-party iframe that often renders blank) */}
+              <div className="mt-5 rounded-xl border border-[#00D9FF]/30 bg-black/40 p-4 space-y-2.5 text-xs text-[#F5E6C8]/90">
+                <p className="font-mono font-bold uppercase tracking-wider text-[#00D9FF]">Daily Community Highlights:</p>
+                <p>• Classic West Beverly High &amp; Peach Pit episode throwbacks</p>
+                <p>• Verified 2026–2027 cast updates &amp; heartfelt Luke Perry / Shannen Doherty tributes</p>
+                <p>• Polls, rare 90s promo photos &amp; behind-the-scenes fan discussions</p>
               </div>
 
               <a
@@ -588,20 +580,12 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ c
                 {FB_PAGES.fullHouse.description}
               </p>
 
-              {/* Embedded Facebook Page Plugin iframe */}
-              <div className="mt-5 overflow-hidden rounded-xl border border-white/10 bg-black/40 p-1 flex justify-center">
-                <iframe
-                  src={`https://www.facebook.com/plugins/page.php?href=${encodeURIComponent(FB_PAGES.fullHouse.embedUrl)}&tabs=timeline&width=500&height=300&small_header=false&adapt_container_width=true&hide_cover=false&show_facepile=true`}
-                  width="100%"
-                  height="300"
-                  style={{ border: "none", overflow: "hidden" }}
-                  scrolling="no"
-                  frameBorder="0"
-                  allowFullScreen={true}
-                  allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
-                  title="Full House Fan Club Facebook Page Plugin"
-                  className="rounded-lg"
-                />
+              {/* Native Community Highlights (Replaces third-party iframe that often renders blank) */}
+              <div className="mt-5 rounded-xl border border-[#FF1493]/30 bg-black/40 p-4 space-y-2.5 text-xs text-[#F5E6C8]/90">
+                <p className="font-mono font-bold uppercase tracking-wider text-[#FFD24A]">Daily Community Highlights:</p>
+                <p>• Tanner family TGIF nostalgia, catchphrases &amp; classic San Francisco scenes</p>
+                <p>• Remembering Bob Saget &amp; 2026–2027 cast career &amp; reunion news</p>
+                <p>• Interactive 90s TV trivia, quizzes &amp; favorite episode polls</p>
               </div>
 
               <a

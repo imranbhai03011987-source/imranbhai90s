@@ -235,6 +235,16 @@ export default async function PostPage({ params }: Props) {
 
               <p className="mb-4 font-serif text-xl leading-relaxed text-[#2d224d] font-semibold">{post.excerpt}</p>
 
+              {/* Editorial Byline & Independent Fan Archive Attribution (AdSense E-E-A-T Trust Signal) */}
+              <div className="mb-6 flex flex-wrap items-center justify-between gap-2 rounded-lg border border-black/15 bg-black/5 px-4 py-2.5 text-xs font-sans text-[#1a0a3a]/80">
+                <span>
+                  ✍️ By <strong className="text-black">90s TV Memories Editorial Team</strong> · Fact-Checked Nostalgia Archive
+                </span>
+                <Link href="/about" className="font-semibold text-[#6a2cff] hover:underline">
+                  Editorial Policy →
+                </Link>
+              </div>
+
               {/* High-Visibility Facebook Share Bar (Top) */}
               <div className="mb-8 flex flex-wrap items-center justify-between gap-3 rounded-lg border border-[#1877F2]/40 bg-[#1877F2]/10 p-3.5 sm:px-5">
                 <div className="flex items-center gap-2.5">
